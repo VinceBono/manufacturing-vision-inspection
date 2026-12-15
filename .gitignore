@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Benchmark output and local research data
+/artifacts/
+/datasets/
+KolektorSDD2.zip
