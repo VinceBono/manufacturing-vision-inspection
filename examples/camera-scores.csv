@@ -1,0 +1,11 @@
+split,camera_id,lot_id,part_id,view_id,label,score
+calibration,control,cal-a,p1,1,0,0.20
+calibration,control,cal-a,p2,1,0,0.30
+calibration,changed,cal-a,p1,1,0,0.60
+calibration,changed,cal-a,p2,1,0,0.70
+test,control,test-a,p1,1,0,0.28
+test,control,test-a,p1,2,0,0.19
+test,control,test-a,p2,1,1,0.83
+test,changed,test-a,p1,1,0,0.64
+test,changed,test-a,p2,1,1,0.86
+test,changed,test-b,p1,1,0,0.68

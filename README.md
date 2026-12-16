@@ -54,4 +54,8 @@ dark and blurred condition, while defects caught went from 74 to 76 out of 94. U
 glare it caught 42 of 94 with the control cutoff and 78 with a separately calibrated glare cutoff.
 [Reproduce the camera study and inspect the trade-offs](docs/camera-robustness.md).
 
+Use `python evaluate_camera_log.py examples/camera-scores.csv --reference-camera control`
+to audit a labeled camera score export with lot holdouts and comparable cutoffs.
+[Camera score format and evaluation rules](docs/camera-score-log.md).
+
 Repository code and the synthetic generator are [MIT licensed](LICENSE).

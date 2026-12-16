@@ -29,6 +29,8 @@ jobs:
           OMP_NUM_THREADS: "3"
           OPENBLAS_NUM_THREADS: "2"
         run: python evaluate_camera_robustness.py
+      - name: Replay labeled camera scores
+        run: python evaluate_camera_log.py examples/camera-scores.csv --reference-camera control --output artifacts/camera-robustness/camera-log.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: synthetic-inspection-benchmark
