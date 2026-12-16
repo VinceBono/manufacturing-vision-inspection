@@ -1,5 +1,6 @@
 from demo import dataset, features
 
+
 def test_shape():
     x, y = dataset(42, 20)
     assert x.shape == (20, 16, 16)
