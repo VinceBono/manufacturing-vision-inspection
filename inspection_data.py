@@ -7,6 +7,7 @@ from scipy.ndimage import gaussian_filter, shift
 
 SIZE = 64
 Y, X = np.mgrid[-1 : 1 : complex(0, SIZE), -1 : 1 : complex(0, SIZE)].astype(np.float32)
+CALIBRATION_LOTS = range(12, 17)
 
 
 @dataclass(frozen=True)
@@ -97,7 +98,7 @@ def synthetic_partitions(
 
     return {
         "train": render(range(12)),
-        "calibration": render(range(12, 17)),
+        "calibration": render(CALIBRATION_LOTS),
         "test_control": render(range(17, 23)),
         "test_shift": render(range(17, 23), shifted=True),
     }

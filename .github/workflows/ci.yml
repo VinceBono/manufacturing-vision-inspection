@@ -24,8 +24,18 @@ jobs:
       - run: python -m pytest -q
       - run: python demo.py
       - run: python evaluate_inspection.py
+      - name: Evaluate camera robustness on three held-out-lot replays
+        env:
+          OMP_NUM_THREADS: "3"
+          OPENBLAS_NUM_THREADS: "2"
+        run: python evaluate_camera_robustness.py
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: synthetic-inspection-benchmark
           path: artifacts/inspection/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: camera-robustness-benchmark
+          path: artifacts/camera-robustness/
           if-no-files-found: error

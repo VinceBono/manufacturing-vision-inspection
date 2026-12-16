@@ -45,4 +45,13 @@ On the official test the CNN caught 83 of 110 defective images and flagged 50 of
 clean images. The matched camera replay demonstrates that a calibration target can fail
 under changed imaging conditions. [Protocol, results, and limitations](docs/benchmark.md).
 
+## Test camera robustness
+
+Run `python evaluate_camera_robustness.py` to compare the reference CNN, illumination
+normalization, training-time camera augmentation, and both methods together. Across three
+simulated lot splits, normalization cut clean flags from **143 to 17 out of 266** in the
+dark and blurred condition, while defects caught went from 74 to 76 out of 94. Under simulated
+glare it caught 42 of 94 with the control cutoff and 78 with a separately calibrated glare cutoff.
+[Reproduce the camera study and inspect the trade-offs](docs/camera-robustness.md).
+
 Repository code and the synthetic generator are [MIT licensed](LICENSE).

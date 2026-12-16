@@ -1,5 +1,7 @@
 """Train a texture baseline and a small CPU CNN from the same training images."""
 
+from collections.abc import Callable
+
 import numpy as np
 import torch
 from scipy.ndimage import gaussian_filter, sobel
@@ -62,7 +64,13 @@ class SurfaceCNN(nn.Module):
         return self.classifier(pooled).squeeze(1)
 
 
-def fit_cnn(train: ImageBatch, *, seed: int, epochs: int) -> SurfaceCNN:
+def fit_cnn(
+    train: ImageBatch,
+    *,
+    seed: int,
+    epochs: int,
+    transform: Callable[[torch.Tensor], torch.Tensor] | None = None,
+) -> SurfaceCNN:
     """Use fixed epochs and a class weight learned from training labels only."""
     if epochs < 1 or np.unique(train.labels).size != 2:
         raise ValueError("CNN fitting requires positive epochs and both training classes.")
@@ -82,6 +90,8 @@ def fit_cnn(train: ImageBatch, *, seed: int, epochs: int) -> SurfaceCNN:
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.002)
     for _ in range(epochs):
         for images, labels in loader:
+            if transform is not None:
+                images = transform(images)
             optimizer.zero_grad()
             loss = loss_function(model(images), labels)
             loss.backward()
